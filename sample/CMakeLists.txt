@@ -1,3 +1,2 @@
-add_executable (mem_pool_test mem_pool_test.cpp)
-
-
+add_executable(mem_pool_test mem_pool_test.cpp)
+target_link_libraries(mem_pool_test PRIVATE ko_mem_pool)

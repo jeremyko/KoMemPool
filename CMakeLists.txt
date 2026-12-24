@@ -1,26 +1,24 @@
-cmake_minimum_required (VERSION 2.8) 
+cmake_minimum_required(VERSION 3.15)
 
-project (KoMemPool)
+project(KoMemPool LANGUAGES CXX)
 
-include_directories(include)
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-SET(CMAKE_CXX_STANDARD 11) 
+# static MSVC runtime (/MT, /MTd)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
-if(WIN32)
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /nologo /W3 /Gy /EHsc")
-   SET(CMAKE_CXX_FLAGS_DEBUG           " /MTd /ZI /Od ")
-   SET(CMAKE_CXX_FLAGS_RELEASE         " /MT  /O3 ")   
-elseif(APPLE OR CMAKE_SYSTEM_NAME MATCHES "Linux")   
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread") 
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")   
+if(MSVC)
+    add_compile_options(/W4)
+else()
+    add_compile_options(-Wall -Wextra -g)
 endif()
 
-if(WIN32)    
-    add_definitions(/wd4244 /wd4324)
-elseif(APPLE OR CMAKE_SYSTEM_NAME MATCHES "Linux")    
-    add_definitions(-Wall)
-endif()
+# header only library
+add_library(ko_mem_pool INTERFACE)
+target_include_directories(ko_mem_pool INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-add_subdirectory (sample)
-
+enable_testing()
+add_subdirectory(sample)
+add_subdirectory(test)

@@ -1,0 +1,3 @@
+add_executable(ko_mem_pool_unit_test ko_mem_pool_unit_test.cpp)
+target_link_libraries(ko_mem_pool_unit_test PRIVATE ko_mem_pool)
+add_test(NAME ko_mem_pool_unit_test COMMAND ko_mem_pool_unit_test)
